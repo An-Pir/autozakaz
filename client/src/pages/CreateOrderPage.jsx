@@ -153,9 +153,11 @@ export default function CreateOrderPage() {
           </div>
 
           {selectedCar && (
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 flex flex-col sm:flex-row items-center gap-4 animate-fade-in">
+            <div
+              key={selectedCar._id}
+              className="bg-gray-50 border border-gray-200 rounded-lg p-4 flex flex-col sm:flex-row items-center gap-4 animate-fade-in"
+            >
               <CarPreviewImage
-                key={`${carId}-${imageNum}`}
                 imageNum={imageNum}
                 carName={selectedCar.name}
               />
@@ -208,9 +210,12 @@ export default function CreateOrderPage() {
           <button
             type="submit"
             disabled={submitting || !carId}
-            className="bg-white border border-blue-500 text-blue-600 hover:bg-gray-50 px-5 py-2 rounded-md text-sm font-medium transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 bg-white border border-blue-500 text-blue-600 hover:bg-gray-50 active:scale-[0.98] px-5 py-2 rounded-md text-sm font-medium transition disabled:opacity-50 cursor-pointer"
           >
-            {submitting ? 'Отправка...' : 'Отправить'}
+            {submitting && (
+              <span className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+            )}
+            <span>{submitting ? 'Отправка...' : 'Отправить'}</span>
           </button>
         </form>
       </div>

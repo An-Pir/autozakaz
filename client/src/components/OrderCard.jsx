@@ -49,7 +49,10 @@ export default function OrderCard({ order, onReviewAdded }) {
           </p>
         </div>
 
-        <span className="text-sm font-medium text-blue-600 transition-all duration-200">
+        <span
+          key={`${order._id}-${order.status}`}
+          className="text-sm font-medium text-blue-600 animate-status-change"
+        >
           {order.status}
         </span>
       </div>
@@ -63,17 +66,19 @@ export default function OrderCard({ order, onReviewAdded }) {
       </div>
 
       {order.review && (
-        <div className="mt-4 pt-3 border-t border-gray-200 text-sm text-gray-600">
+        <div className="mt-4 pt-3 border-t border-gray-200 text-sm text-gray-600 animate-fade-in">
           <p className="font-medium text-gray-900">Ваш отзыв: {order.review.rating}/5</p>
           <p className="mt-1">{order.review.comment}</p>
         </div>
       )}
 
       {order.status === 'Завершено' && !order.review && (
-        <ReviewForm
-          orderId={order._id}
-          onCreated={(review) => onReviewAdded(order._id, review)}
-        />
+        <div className="animate-fade-in">
+          <ReviewForm
+            orderId={order._id}
+            onCreated={(review) => onReviewAdded(order._id, review)}
+          />
+        </div>
       )}
     </div>
   );

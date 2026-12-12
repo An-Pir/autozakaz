@@ -136,7 +136,7 @@ export default function AdminPage() {
             <div className="space-y-1 text-sm text-gray-600">
               <p className="text-base font-medium text-gray-900">
                 {order.car?.name || 'Автомобиль'} —{' '}
-                <span className="text-blue-600 transition-colors">{order.status}</span>
+                <span key={`${order._id}-${order.status}`} className="text-blue-600 transition-colors">{order.status}</span>
               </p>
               <p>
                 Клиент: {order.user?.fullName || '—'} ({order.user?.login || '—'},{' '}
