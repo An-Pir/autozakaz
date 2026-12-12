@@ -3,7 +3,7 @@ import Car from '../models/Car.js';
 const seedCars = [
   { name: 'Kia Rio X', carClass: 'эконом', bodyType: 'хэтчбек', image: '1', status: 'свободен' },
   { name: 'Mercedes-Benz E-Class', carClass: 'бизнес', bodyType: 'седан', image: '2', status: 'свободен' },
-  { name: 'Hyundai Santa Fe', carClass: 'бизнес', bodyType: 'кроссовер', image: '3', status: 'свободен' },
+  { name: 'Lada Azimut', carClass: 'комфорт', bodyType: 'кроссовер', image: '3', status: 'свободен' },
   { name: 'Mercedes-Benz GLE Coupe', carClass: 'бизнес', bodyType: 'кроссовер', image: '4', status: 'свободен' },
   { name: 'Geely Coolray', carClass: 'комфорт', bodyType: 'кроссовер', image: '5', status: 'свободен' },
   { name: 'Mercedes-Benz GLC', carClass: 'бизнес', bodyType: 'кроссовер', image: '6', status: 'свободен' },
