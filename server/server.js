@@ -9,10 +9,10 @@ const PORT = process.env.PORT || 5000;
 connectDB()
   .then(() => {
     app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
+      console.log(`Сервер запущен на порту: ${PORT}`);
     });
   })
   .catch((err) => {
-    console.error('Failed to connect to DB:', err.message);
+    console.error('Ошибка подключения к БД:', err.message);
     process.exit(1);
   });

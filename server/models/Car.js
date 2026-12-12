@@ -1,25 +1,29 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const carSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
     carClass: {
       type: String,
-      enum: ["эконом", "комфорт", "бизнес"],
+      enum: ['эконом', 'комфорт', 'бизнес'],
       required: true,
     },
     bodyType: {
       type: String,
-      enum: ["седан", "хэтчбек", "кроссовер", "минивэн"],
+      enum: ['седан', 'хэтчбек', 'кроссовер', 'минивэн'],
+      required: true,
+    },
+    image: {
+      type: String,
       required: true,
     },
     status: {
       type: String,
-      enum: ["свободен", "занят"],
-      default: "свободен",
+      enum: ['свободен', 'занят'],
+      default: 'свободен',
     },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
-export default mongoose.model("Car", carSchema);
+export default mongoose.model('Car', carSchema);
