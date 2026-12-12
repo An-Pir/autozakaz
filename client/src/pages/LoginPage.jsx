@@ -66,7 +66,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-white border border-blue-500 text-blue-600 hover:bg-gray-50 py-2 px-4 rounded-md text-sm font-medium transition-colors disabled:opacity-50"
+            className="w-full bg-white border border-blue-500 text-blue-600 hover:bg-gray-50 py-2 px-4 rounded-md text-sm font-medium transition-colors disabled:opacity-50 cursor-pointer"
           >
             {submitting ? 'Вход...' : 'Войти'}
           </button>

@@ -208,7 +208,7 @@ export default function CreateOrderPage() {
           <button
             type="submit"
             disabled={submitting || !carId}
-            className="bg-white border border-blue-500 text-blue-600 hover:bg-gray-50 px-5 py-2 rounded-md text-sm font-medium transition-colors disabled:opacity-50"
+            className="bg-white border border-blue-500 text-blue-600 hover:bg-gray-50 px-5 py-2 rounded-md text-sm font-medium transition-colors disabled:opacity-50 cursor-pointer"
           >
             {submitting ? 'Отправка...' : 'Отправить'}
           </button>
